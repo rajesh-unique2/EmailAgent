@@ -67,25 +67,34 @@ test("classifies promotional course discounts as low-priority Other", () => {
   assert.equal(result.priority, "Low");
 });
 
-test("classifies personal direct messages and hobbies as Personal", () => {
+test("classifies personal messages and hobbies as Personal", () => {
   const hobby = classifyEmail({
     sender: "Chess.com",
     senderEmail: "streaks@chess.com",
     subject: "You are on a 2 Day Streak!",
     body: "Keep it going with a quick game or Puzzle.",
   });
-  const direct = classifyEmail({
+  const friendly = classifyEmail({
     sender: "Alex",
     senderEmail: "alex.friend@gmail.com",
     subject: "Weekend plans",
     body: "Hey, want to catch up on Saturday?",
   });
+  const directFallback = classifyEmail({
+    sender: "Priya",
+    senderEmail: "priya.n@gmail.com",
+    subject: "Checking in",
+    body: "Let me know when you are free for a call.",
+  });
 
   assert.equal(hobby.category, "Personal");
   assert.equal(hobby.type, "Gaming / Hobby");
-  assert.equal(direct.category, "Personal");
-  assert.equal(direct.type, "Direct Message");
-  assert.equal(direct.priority, "Normal");
+  assert.equal(friendly.category, "Personal");
+  assert.equal(friendly.type, "Personal");
+  assert.equal(friendly.priority, "Normal");
+  assert.equal(directFallback.category, "Personal");
+  assert.equal(directFallback.type, "Direct Message");
+  assert.equal(directFallback.priority, "Normal");
 });
 
 test("handles empty body with fallback summary and validates invalid dates", () => {
